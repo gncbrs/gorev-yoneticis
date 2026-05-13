@@ -86,7 +86,7 @@ Uygulama varsayılan olarak [http://localhost:5173](http://localhost:5173) adres
 
 ## 🌐 Canlı Demo
 
-🔗 [Netlify üzerinde canlı demo](https://gorev-yoneticisi.netlify.app)
+🔗 [Netlify üzerinde canlı demo](https://gorev-yoneticis.netlify.app)
 
 ## 👨‍💻 Geliştirici
 
