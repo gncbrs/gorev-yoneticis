@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# 📋 Görev Yöneticisi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, TypeScript ve Vite ile geliştirilmiş modern bir görev yönetim uygulaması. Kullanıcılar görev ekleyebilir, listeleyebilir, güncelleyebilir ve silebilir. Veriler LocalStorage ile kalıcı olarak saklanır.
 
-Currently, two official plugins are available:
+## 📸 Ekran Görüntüsü
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Uygulama Ekran Görüntüsü](./ExampleScreenShot.png)
 
-## React Compiler
+## 🚀 Özellikler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ✅ **Görev Ekleme** — Başlık ve açıklama ile yeni görev oluşturma
+- ✅ **Görev Listeleme** — Tüm görevleri kart görünümünde listeleme
+- ✅ **Görev Güncelleme** — Mevcut görevleri düzenleme
+- ✅ **Görev Silme** — İstenmeyen görevleri kaldırma
+- ✅ **Veri Kalıcılığı** — LocalStorage ile tarayıcı kapatılsa bile verilerin korunması
+- ✅ **Form Validasyonu** — Boş başlık girişinin engellenmesi
 
-## Expanding the ESLint configuration
+## 🔧 Kullanılan Teknolojiler
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Teknoloji | Versiyon | Açıklama |
+|-----------|----------|----------|
+| React | 19.2.6 | UI kütüphanesi |
+| TypeScript | 6.0.2 | Tip güvenliği |
+| Vite | 8.0.12 | Build tool & dev server |
+| Tailwind CSS | 4.3.0 | Utility-first CSS framework |
+| ESLint | 10.3.0 | Kod kalitesi kontrolü |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📁 Proje Yapısı
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+gorev-yoneticisi/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── Components/
+│   │   ├── TaskForm.tsx       # Görev ekleme ve güncelleme formu
+│   │   └── TaskItem.tsx       # Tekil görev kartı bileşeni
+│   ├── Pages/
+│   │   └── Home.tsx           # Ana sayfa (CRUD işlemleri)
+│   ├── Interfaces/
+│   │   └── ITask.ts           # TypeScript arayüz tanımı
+│   ├── App.tsx                # Kök bileşen
+│   ├── main.tsx               # Giriş noktası
+│   └── index.css              # Global stiller (Tailwind)
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📦 Kurulum
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Ön Gereksinimler
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) (v18 veya üzeri)
+- npm veya yarn
+
+### Adımlar
+
+```bash
+# 1. Projeyi klonla
+git clone https://github.com/gncbrs/gorev-yoneticis.git
+
+# 2. Proje dizinine gir
+cd gorev-yoneticis
+
+# 3. Bağımlılıkları yükle
+npm install
+
+# 4. Geliştirme sunucusunu başlat
+npm run dev
 ```
+
+Uygulama varsayılan olarak [http://localhost:5173](http://localhost:5173) adresinde çalışacaktır.
+
+## 🛠️ Kullanılabilir Komutlar
+
+| Komut | Açıklama |
+|-------|----------|
+| `npm run dev` | Geliştirme sunucusunu başlatır |
+| `npm run build` | Projeyi production için derler |
+| `npm run preview` | Production build'i önizler |
+| `npm run lint` | ESLint ile kod kontrolü yapar |
+
+## 🌐 Canlı Demo
+
+🔗 [Netlify üzerinde canlı demo](https://gorev-yoneticisi.netlify.app)
+
+## 👨‍💻 Geliştirici
+
+**Gönenç Barış Bezik** — Web Geliştirme JS Projesi
